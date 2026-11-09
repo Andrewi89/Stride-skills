@@ -43,6 +43,7 @@ To install the lot in one go (needs Node and the Claude Code CLI):
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Leon Lin | MIT | `design-taste-frontend`, `minimalist-ui`, `industrial-brutalist-ui`, `redesign-existing-projects`, `brandkit`, image-led frontends |
 | [mvanhorn/cli-printing-press](https://github.com/mvanhorn/cli-printing-press) | Matt Van Horn | MIT | Generating and polishing command-line tools for APIs |
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | Vercel | MIT | `find-skills`, and the `skills` installer itself |
+| [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) | Hardik Pandya | MIT | `stop-slop`, a strict pass for AI tells in prose, with a 50-point score |
 
 ### Plugins (installed with `/plugin install`)
 

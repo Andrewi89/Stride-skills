@@ -4,7 +4,7 @@
 set -u
 failed=()
 
-for repo in emilkowalski/skills Leonxlnx/taste-skill mvanhorn/cli-printing-press vercel-labs/skills; do
+for repo in emilkowalski/skills Leonxlnx/taste-skill mvanhorn/cli-printing-press vercel-labs/skills hardikpandya/stop-slop; do
   echo "== skills: $repo"
   npx -y skills add "$repo" -g -a claude-code -s '*' -y || failed+=("$repo")
 done
