@@ -16,7 +16,7 @@
     {
       "name": "stride-writing",
       "source": "./plugins/writing",
-      "description": "Conversational voice, anti-slop rules and Ogilvy-style copy.",
+      "description": "Conversational voice, anti-slop rules, a scored slop-block pass and Ogilvy-style copy.",
       "category": "productivity"
     },
     {

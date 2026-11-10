@@ -21,7 +21,7 @@ To also copy my global `CLAUDE.md` (the engineering principles) onto a new machi
 | Plugin | Skills |
 |---|---|
 | `stride-design` | `apple-design-duo` (iPhone Duo), `expo-duo`, `apple-preflight` (App Store checks), `design-copy` (words in interfaces), `premium-feel` (why apps feel cheap, and how to make them feel expensive), `anti-slop-design` (websites that don't look vibe-coded), `mini-design-system` (a brand guide AI can follow), `live-activities` (Dynamic Island and widgets) |
-| `stride-writing` | `conversational-tone-of-voice` (my voice), `anti-slop-writing` (banned words and patterns), `ogilvy-copy` (selling copy) |
+| `stride-writing` | `conversational-tone-of-voice` (my voice), `anti-slop-writing` (banned words and patterns), `slop-block` (strict scored pass for AI tells), `ogilvy-copy` (selling copy) |
 | `stride-marketing` | `marketing` (positioning and channels), `product-led-growth`, `product-naming` (finding a name that isn't safe) |
 | `stride-steering` | `engineering-principles` (simple, fast-moving, no enterprise habits), `antigravity-driven-development` (Gemini does the grunt work, Claude reviews) |
 
@@ -43,7 +43,6 @@ To install the lot in one go (needs Node and the Claude Code CLI):
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Leon Lin | MIT | `design-taste-frontend`, `minimalist-ui`, `industrial-brutalist-ui`, `redesign-existing-projects`, `brandkit`, image-led frontends |
 | [mvanhorn/cli-printing-press](https://github.com/mvanhorn/cli-printing-press) | Matt Van Horn | MIT | Generating and polishing command-line tools for APIs |
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | Vercel | MIT | `find-skills`, and the `skills` installer itself |
-| [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) | Hardik Pandya | MIT | `stop-slop`, a strict pass for AI tells in prose, with a 50-point score |
 
 ### Plugins (installed with `/plugin install`)
 
@@ -65,7 +64,7 @@ To install the lot in one go (needs Node and the Claude Code CLI):
 
 `ogilvy-copy` here is modified from the `ogilvy` skill in [boraoztunc/skills](https://github.com/boraoztunc/skills) by Bora (Apache 2.0, licence copy alongside it).
 
-`anti-slop-writing` borrows patterns and its editing method from [humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT). `antigravity-driven-development` builds on superpowers' `subagent-driven-development` (MIT, licence copy alongside it).
+`anti-slop-writing` borrows patterns and its editing method from [humanizer](https://github.com/blader/humanizer) by Siqi Chen (MIT). `slop-block` is adapted from [stop-slop](https://github.com/hardikpandya/stop-slop) by Hardik Pandya (MIT, licence copy alongside it). `antigravity-driven-development` builds on superpowers' `subagent-driven-development` (MIT, licence copy alongside it).
 
 ## Keeping it clean
 
