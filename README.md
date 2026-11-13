@@ -22,7 +22,7 @@ To also copy my global `CLAUDE.md` (the engineering principles) onto a new machi
 |---|---|
 | `stride-design` | `apple-design-duo` (iPhone Duo), `expo-duo`, `apple-preflight` (App Store checks), `design-copy` (words in interfaces), `premium-feel` (why apps feel cheap, and how to make them feel expensive), `anti-slop-design` (websites that don't look vibe-coded), `mini-design-system` (a brand guide AI can follow), `live-activities` (Dynamic Island and widgets) |
 | `stride-writing` | `conversational-tone-of-voice` (my voice), `anti-slop-writing` (banned words and patterns), `slop-block` (strict scored pass for AI tells), `ogilvy-copy` (selling copy) |
-| `stride-marketing` | `marketing` (positioning and channels), `product-led-growth`, `product-naming` (finding a name that isn't safe) |
+| `stride-marketing` | `marketing` (positioning and channels), `product-led-growth`, `product-naming` (finding a name that isn't safe), `apple-marketing-philosophy` (Empathy, Focus, Impute, to question or create a product) |
 | `stride-steering` | `engineering` (the full engineering contract: simple, fast-moving, no enterprise habits, plus a review charter and repo setup), `antigravity-driven-development` (Gemini does the grunt work, Claude reviews) |
 
 ## Skills I use alongside these
