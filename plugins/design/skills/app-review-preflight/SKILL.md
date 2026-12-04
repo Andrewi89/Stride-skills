@@ -57,7 +57,7 @@ Also check, in App Store Connect:
 
 App Review installs the build on an iPad and an iPhone (check the current devices on the distribute page above). They often review an iPhone-only app on iPad too, in compatibility mode. Walk this path in the simulator or on device:
 
-1. Fresh install, first launch. Every permission prompt has a specific purpose string, and any screen before a prompt has one neutral button such as "Continue" (5.1.1(iv)).
+1. Fresh install, first launch. Every permission prompt has a specific purpose string. Any screen before a prompt is checked in code in Step 3 (permission screens), not left to this walk.
 2. Deny every permission. The app still opens and explains what's missing, with no dead ends or crashes (5.1.1, 2.1).
 3. Try every main feature. No placeholder text, "coming soon", empty tabs or broken links (2.1, 2.2).
 4. Buy the in-app purchase in the sandbox. It must load, complete and unlock. "Product not available" means the reviewer can't see it and you get 2.1 (often a missing Paid Apps Agreement or an unattached product). Restore Purchases must exist and work (3.1.1).
@@ -69,21 +69,46 @@ App Review installs the build on an iPad and an iPhone (check the current device
 
 Search the project and report hits with file and line. Read each hit before reporting it; a match isn't a finding.
 
+Work out the language first. An Expo or React Native app keeps its UI in `.ts`/`.tsx`, and a search limited to `*.swift` returns nothing and looks like a clean pass. Set the includes once and use them in every search below:
+
+```sh
+# Arrays, because zsh (the macOS default) won't split a plain string into separate flags
+SRC=(--include='*.swift' --include='*.m' --include='*.ts' --include='*.tsx' --include='*.js' --include='*.jsx' --include='*.strings' --include='*.xcstrings')
+EXCL=(--exclude-dir=node_modules --exclude-dir=Pods --exclude-dir=build --exclude-dir=DerivedData --exclude-dir=.git)
+```
+
+### Permission screens (5.1.1(iv)), never skip this
+
+This is the most common avoidable rejection and it can't be judged by reading the store page, so it gets its own pass, done in code, every time.
+
+1. Find every call that shows a system permission sheet:
+
+   ```sh
+   grep -rnE "requestAuthorization|requestPermission|requestPermissionsAsync|request[A-Z][A-Za-z]*Permission|requestWhenInUse|requestAlwaysAuthorization|requestAccess|requestTrackingAuthorization|registerForRemoteNotifications|AVCaptureDevice.requestAccess|PHPhotoLibrary.requestAuthorization" "${SRC[@]}" "${EXCL[@]}" . | grep -v -i test
+   ```
+
+2. For each hit, follow the callers up to the control a person taps (a wrapper like `requestHealthPermission()` counts, so search for its callers too). Every screen, card, row or alert that leads to the sheet is a pre-permission screen.
+3. On each one, read the label of that control. It must be a neutral word: **Continue** or **Next**. Anything else is a rejection, including "Connect", "Allow", "Enable", "Turn on", "Ask Health", "Get started" and "Let's go". This applies to secondary entry points too, such as a Settings row or an empty-state card.
+4. The screen must not offer a way out before the sheet: no "Not now", "Skip", "Maybe later", close button or swipe-to-dismiss. The person declines on Apple's sheet, not on yours.
+5. Copy on the screen explains what is read and why. Copy that pressures ("you'll miss out", "the app won't work without this") is a risk; say what happens plainly or leave it out.
+
+List every pre-permission screen found in the report, with file, line and the label, even when it passes, so the reader can see the pass was actually done.
+
 ```sh
 # Purpose strings: present, specific, no placeholders
-grep -rn "UsageDescription" --include=Info.plist --include=*.pbxproj --include=*.xcconfig .
+grep -rn "UsageDescription" --include=Info.plist --include=*.pbxproj --include=*.xcconfig --include=app.json --include=app.config.* "${EXCL[@]}" .
 # Privacy manifest present for the app and any SDKs that need one
 find . -name PrivacyInfo.xcprivacy -not -path "*/DerivedData/*"
 # Review prompts must use the system API
-grep -rnE "requestReview|SKStoreReviewController|AppStore.requestReview|rate us|5 stars" --include=*.swift .
+grep -rnE "requestReview|SKStoreReviewController|AppStore.requestReview|StoreReview|rate us|5 stars" "${SRC[@]}" "${EXCL[@]}" .
 # External payment or checkout links for digital goods
-grep -rnE "stripe|paypal|checkout|buy\.|/pay" --include=*.swift .
+grep -rnE "stripe|paypal|checkout|buy\.|/pay" "${SRC[@]}" "${EXCL[@]}" .
 # Other platforms, competitors, brands in UI strings
-grep -rniE "android|google play" --include=*.swift --include=*.strings --include=*.xcstrings .
+grep -rniE "android|google play" "${SRC[@]}" "${EXCL[@]}" . | grep -v -E "Platform.OS|\.android\."
 # Debug or hidden unlocks that could ship
-grep -rnE "ProcessInfo.*arguments|#if DEBUG|isTestFlight|sandboxReceipt" --include=*.swift .
+grep -rnE "ProcessInfo.*arguments|#if DEBUG|isTestFlight|sandboxReceipt|__DEV__" "${SRC[@]}" "${EXCL[@]}" .
 # Private API and secrets
-grep -rnE "NSSelectorFromString\(\"_|sk_live|api[_-]?key\s*=\s*\"" --include=*.swift .
+grep -rnE "NSSelectorFromString\(\"_|sk_live|api[_-]?key\s*=\s*\"" "${SRC[@]}" "${EXCL[@]}" .
 ```
 
 Then check by reading, not grepping:
@@ -100,6 +125,8 @@ Lead with the verdict in one line, then:
 - **Will be rejected**: a specific field or line, the guideline, and the fix.
 - **Might be rejected**: real risk, with the evidence and why it's uncertain.
 - **Check by hand**: things only a person with App Store Connect or a device can confirm.
+
+Nothing goes under "check by hand" if a search could settle it. A button label is in the code, so it gets read, not deferred.
 
 Close with the guidelines date you checked against. Never promise approval. App Review is people, and the honest claim is "nothing here matches a known rejection reason".
 
