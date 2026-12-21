@@ -1,7 +1,7 @@
 {
   "name": "stride-writing",
-  "version": "0.3.0",
-  "description": "Writing skills: Andy's conversational voice, an anti-slop rulebook, a strict scored slop-block pass, and Ogilvy-style selling copy.",
+  "version": "0.4.0",
+  "description": "Conversational voice, anti-slop writing with automatic hooks, a scored slop-block pass, and Ogilvy-style selling copy.",
   "author": {
     "name": "Andy Ireland",
     "url": "https://github.com/Andrewi89"

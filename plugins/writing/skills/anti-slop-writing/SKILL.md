@@ -1,6 +1,6 @@
 ---
 name: anti-slop-writing
-description: Use when writing, editing or reviewing any prose (copy, docs, emails, posts, chat replies) or when text sounds machine-written, corporate or padded. A rulebook of banned words, banned phrase shapes, a ban on reframes ("not X, it's Y"), analogy limits and a final pass. Covers style mechanics only. Pair with conversational-tone-of-voice for whose voice to use and ogilvy-copy for selling copy.
+description: Use when writing, editing or reviewing any prose (copy, docs, emails, posts, chat replies) or when text sounds machine-written, corporate or padded. A rulebook of banned words, banned phrase shapes, a ban on reframes ("not X, it's Y"), analogy limits and a final pass. Includes audience-aware editorial review and automatic writing hooks. Pair with conversational-tone-of-voice for whose voice to use and ogilvy-copy for selling copy.
 ---
 
 # Anti-slop writing
@@ -21,7 +21,8 @@ Never follow a rule so strictly that the sentence turns awkward.
 
 - Start with the useful answer.
 - Short paragraphs: 1 or 2 sentences by default, 3 or 4 sometimes.
-- Vary rhythm. Short sentence. Longer sentence. Fragments are fine when they sound natural. Avoid a steady medium-length drone.
+- Vary sentence length the way speech does, and join related points with "so", "and" or "because" rather than chopping them into a row of short sentences. A fragment is fine when it's how you'd say it out loud, never for drama.
+- UK English by default: colour, organise, behaviour, centre, grey. Prefer the British idiom too (get in touch, not reach out; catch up, not touch base; great, not awesome; got, not gotten). Keep an explicitly requested locale and exact quotations as they are.
 - Use contractions (don't, it's, you're), and I and you where natural.
 - Prefer active voice.
 - Be specific: numbers, names, dates, prices, constraints, trade-offs, real examples.
@@ -130,6 +131,9 @@ Use real examples. Don't write "Imagine a hypothetical scenario". Write "Example
 - **Metronome rhythm:** same-length sentences and same-size paragraphs. Vary them.
 
 - **One-line closers and fragment rows:** a one-sentence paragraph restating the one before ("That is the real win."), rows of fragments ("No fluff. No filler."), ALL CAPS emphasis. Cut closers that repeat. Merge fragments into one sentence with a specific claim.
+- **Manufactured wisdom:** a closing line that turns a plain fact into a life lesson ("Sometimes the best feature is the one you don't build.", "And that's the lesson: simple wins."). Cut it, or name the decision it points at.
+- **Fake enthusiasm and praise:** "Love this!", "What a brilliant idea", "I'm thrilled to share". Praise only what is specifically good, and say what it is. Real enthusiasm shows through detail.
+- **Forced personality:** jokes, puns, slang or exclamation marks added to sound human. Keep humour that comes from the subject and suits the reader, and leave it out of serious writing.
 - **Arguing with no one:** "I'm not saying", "Don't get me wrong", "You might think... but". Remove the defence nobody asked for.
 - **Bold-label lists:** a bold label and colon on every bullet when the labels carry no information. Turn it into prose.
 - **Heading repeated in the first sentence:** remove the repeat.
@@ -165,8 +169,19 @@ The test: does this sound like something I'd actually write, or an AI trying har
 7. Search for reframes across sentence boundaries, and delete the rejected half.
 8. Search for analogies (like, as if, imagine, picture, lens, bridge, roadmap, engine, foundation) and delete any that fail the permission test.
 9. Remove metaphor verbs used for abstract work.
-10. Cut the ending if it only repeats the point.
-11. Ask: useful, or overworked?
+10. Cut the ending if it only repeats the point or turns into a life lesson.
+11. Check UK spelling and idiom, and cut praise or enthusiasm you can't back with a specific.
+12. Ask: useful, or overworked?
+
+## 12. Editorial review and hooks
+
+Use [the editorial review](references/editorial-review.md) for audience, personality, examples and scoring. Match the intended voice and register; the general rules are not an instruction to impersonate one particular person. UK English is the default. Respect an explicitly requested locale and preserve exact quotations, legal text and technical terms.
+
+For substantial or public-facing copy, ask an independent editor to review the final draft when another agent is available. Otherwise do a separate self-edit. Keep the original if it reads better. Score it with `slop-block` (40 out of 50 to pass) with no genuine hard violations. Routine messages need only a quick read. Never invent evidence, experiences or praise.
+
+The writing plugin ships a SessionStart reminder, a PostToolUse copy check and a Stop check of the actual final response. They run even if this skill was not explicitly invoked. Hard findings in a reply ask for one rewrite. Warnings, such as a listed word that may be a literal technical term, go back to Claude after file edits and stay silent at the end of a reply. Hooks run locally and never automatically modify prose. A Stop hook may request one retry; do not loop on an unresolved quotation or factual distinction.
+
+Use the standalone checker for known prose or as an opt-in staged Git gate. See the writing plugin's README for installation, limitations and tests. Fix genuine violations and improve false-positive detection instead of changing working code. The checker does not replace the full editorial pass, and it cannot reliably identify the author of a piece of writing.
 
 ## Source
 
