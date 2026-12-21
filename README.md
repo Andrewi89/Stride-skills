@@ -43,6 +43,7 @@ To install the lot in one go (needs Node and the Claude Code CLI):
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Leon Lin | MIT | `design-taste-frontend`, `minimalist-ui`, `industrial-brutalist-ui`, `redesign-existing-projects`, `brandkit`, image-led frontends |
 | [mvanhorn/cli-printing-press](https://github.com/mvanhorn/cli-printing-press) | Matt Van Horn | MIT | Generating and polishing command-line tools for APIs |
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | Vercel | MIT | `find-skills`, and the `skills` installer itself |
+| [wondelai/skills](https://github.com/wondelai/skills) | Wondel.ai | MIT | Seven book-based marketing skills: `obviously-awesome`, `storybrand-messaging`, `contagious`, `made-to-stick`, `scorecard-marketing`, `predictable-revenue`, `hundred-million-offers` |
 
 ### Plugins (installed with `/plugin install`)
 
