@@ -9,6 +9,13 @@ for repo in emilkowalski/skills Leonxlnx/taste-skill mvanhorn/cli-printing-press
   npx -y skills add "$repo" -g -a claude-code -s '*' -y || failed+=("$repo")
 done
 
+# Only the seven book-based marketing skills, not the whole Wondel.ai library.
+for skill in obviously-awesome storybrand-messaging contagious made-to-stick \
+             scorecard-marketing predictable-revenue hundred-million-offers; do
+  echo "== skill: wondelai/skills/$skill"
+  npx -y skills add wondelai/skills -g -a claude-code -s "$skill" -y || failed+=("wondelai/skills/$skill")
+done
+
 for m in pbakaus/impeccable DietrichGebert/ponytail paper-design/agent-plugins AgriciDaniel/claude-seo NoobyGains/claude-pulse; do
   echo "== marketplace: $m"
   claude plugin marketplace add "$m" || failed+=("$m")
