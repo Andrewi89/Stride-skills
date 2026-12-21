@@ -9,9 +9,11 @@ for repo in emilkowalski/skills Leonxlnx/taste-skill mvanhorn/cli-printing-press
   npx -y skills add "$repo" -g -a claude-code -s '*' -y || failed+=("$repo")
 done
 
-# Only the seven book-based marketing skills, not the whole Wondel.ai library.
+# Only the selected marketing and design skills, not the whole Wondel.ai library.
 for skill in obviously-awesome storybrand-messaging contagious made-to-stick \
-             scorecard-marketing predictable-revenue hundred-million-offers; do
+             scorecard-marketing predictable-revenue hundred-million-offers \
+             refactoring-ui web-typography ux-heuristics design-everyday-things \
+             ios-hig-design microinteractions top-design lean-ux steve-jobs-design-review; do
   echo "== skill: wondelai/skills/$skill"
   npx -y skills add wondelai/skills -g -a claude-code -s "$skill" -y || failed+=("wondelai/skills/$skill")
 done
