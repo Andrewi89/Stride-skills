@@ -75,6 +75,27 @@ Each one is fine on purpose. Several together read as unedited AI output.
 - **Spend the last 20%.** The difference between vibe-coded and designed is the pass after it works. With code this cheap to write, polish no longer costs much time.
 - **Test with real users, blind.** Ask "what do you think this site is?" without saying it's yours, or they'll be polite. Then watch whether they find the button.
 
+## The landing page rescue pass
+
+When a landing page looks generically AI-generated, work from the hero down in this order. This is a practical editing pass, not a mandate to make every brand loud or every layout identical.
+
+| Pass | What to change |
+|---|---|
+| Hero copy | Remove decorative eyebrow badges and gratuitous italic emphasis. Say what the business actually sells and why it matters in plain words. |
+| Typography | Choose type that belongs to the brand, then give the main proposition enough size and weight to establish an unmistakable hierarchy. Check mobile wrapping and readability. |
+| Colour | Replace default cream, beige or gradients with a deliberate brand palette when they don't fit. A quiet palette is fine if intentional. |
+| Imagery | Prefer one strong, relevant product or lifestyle image over a collection of weak decorative cards. Use real product imagery where available. |
+| Action | Give the hero one dominant CTA with a concrete verb and outcome. Keep necessary secondary paths visually subordinate. |
+| Navigation | Keep the brand name or logo recognisable and reduce navigation to the few links visitors actually need. Three links may be enough; don't remove useful routes to hit a number. |
+| Proof | Delete unsupported numbers, awards, logos and testimonials. Use verified, specific evidence or omit the claim. Never invent authentic-sounding reviews. |
+| Layout | Break repetitive feature-card grids with composition that suits the content: a large image, a comparison, a demonstration or a clear product list. |
+| Pricing | If price is part of the buying decision, surface actual prices and relevant terms early. Never make up a price or discount. |
+| Editing | Cut repeated claims and filler; aim to halve bloated copy without losing useful facts, qualifications or accessibility. |
+
+Before changing the page, record its actual proposition, audience, primary conversion action, brand assets and verified proof. Capture the current desktop and mobile layouts when possible. Propose the meaningful changes before applying them, particularly where copy, prices or navigation are involved. After editing, compare the same views, check contrast, keyboard access, responsive layout and the primary conversion path. Don't claim a conversion uplift without measured results.
+
+Technique reference: [Landing page de-slopping demonstration](https://www.instagram.com/reel/DhRpJ48vBZK/). Adapted into a brand-specific review workflow rather than copying the example's visual style.
+
 ## Review checklist
 
 1. In five seconds above the fold: can a stranger say what it is, who it's for and what to do?
